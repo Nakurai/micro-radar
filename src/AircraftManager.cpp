@@ -80,6 +80,9 @@ void AircraftManager::Update()
                 trackedAircraft.emplace(ac.icao24, TrackedAircraft{ ac, now });
             else
                 it->second.Update(ac, now);
+
+            if (!ac.callsign.isEmpty())
+                routeHandler.RequestLookup(ac.callsign);
         }
 
         // remove any planes that disappeared from the feed
@@ -142,10 +145,15 @@ void AircraftManager::DrawAircraftInfo(LGFX_Sprite& backbuffer, int x, int y, co
 {
     const int lineHeight = tft.fontHeight() + 1;
 
+    String route;
+    const String line2 = routeHandler.TryGetRoute(tracked.state.callsign, route)
+        ? route
+        : String(tracked.state.velocity) + "m/s";
+
     backbuffer.setTextSize(1);
     backbuffer.setTextColor(lgfx::color888(0, 128, 0));
     backbuffer.drawString(tracked.state.callsign, x + 5, y + 5);
-    backbuffer.drawString(String(tracked.state.velocity) + "m/s", x + 5, y + 5 + lineHeight);
+    backbuffer.drawString(line2, x + 5, y + 5 + lineHeight);
     backbuffer.drawString(String(tracked.state.baroAltitude) + "m", x + 5, y + 5 + lineHeight * 2);
 }
 

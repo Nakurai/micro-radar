@@ -7,6 +7,7 @@
 #include "ConfigurationWebServer.h"
 #include "HttpRequestManager.h"
 #include "OpenSkyAuthTokenHandler.h"
+#include "AirportRouteLookupHandler.h"
 #include "AircraftManager.h"
 #include "DrawHelpers.h"
 #include "models/Aircraft.h"
@@ -22,8 +23,9 @@ WiFiManager wm;
 ConfigurationWebServer configServer;
 HttpRequestManager http;
 OpenSkyAuthTokenHandler authHandler(http);
+AirportRouteLookupHandler routeHandler(http);
 
-AircraftManager aircraftManager(configServer, authHandler, http, tft);
+AircraftManager aircraftManager(configServer, authHandler, routeHandler, http, tft);
 
 void setup()
 {
@@ -51,12 +53,14 @@ void setup()
   configServer.Initialise();
 
   // initialise aircraft manager
+  routeHandler.Initialise();
   aircraftManager.Initialise();
 }
 
 void loop()
 {
   aircraftManager.Update();
+  routeHandler.Update();
 
   // draw cycle
   backbuffer.fillScreen(lgfx::color888(0, 0, 0));

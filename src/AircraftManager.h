@@ -5,6 +5,7 @@
 #include "models/TrackedAircraft.h"
 #include "ConfigurationWebServer.h"
 #include "OpenSkyAuthTokenHandler.h"
+#include "AirportRouteLookupHandler.h"
 #include "LGFX.h"
 
 class AircraftManager
@@ -23,6 +24,7 @@ private:
 
     ConfigurationWebServer& configServer;
     OpenSkyAuthTokenHandler& authHandler;
+    AirportRouteLookupHandler& routeHandler;
     HttpRequestManager& http;
     LGFX& tft;
 
@@ -32,8 +34,8 @@ private:
     void DrawAircraftTriangle(LGFX_Sprite& backbuffer, int x, int y, const TrackedAircraft& tracked) const;
 
 public:
-    AircraftManager(ConfigurationWebServer& config, OpenSkyAuthTokenHandler& auth, HttpRequestManager& httpManager, LGFX& tftGfx)
-        : configServer(config), authHandler(auth), http(httpManager), tft(tftGfx)
+    AircraftManager(ConfigurationWebServer& config, OpenSkyAuthTokenHandler& auth, AirportRouteLookupHandler& routes, HttpRequestManager& httpManager, LGFX& tftGfx)
+        : configServer(config), authHandler(auth), routeHandler(routes), http(httpManager), tft(tftGfx)
     {
     }
     ~AircraftManager() = default;
